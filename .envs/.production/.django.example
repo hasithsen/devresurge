@@ -20,11 +20,11 @@ DJANGO_SECURE_HSTS_PRELOAD=False
 
 # Gunicorn (resource tuning)
 # ------------------------------------------------------------------------------
-WEB_CONCURRENCY=3
-GUNICORN_THREADS=4
-GUNICORN_TIMEOUT=60
-GUNICORN_MAX_REQUESTS=1000
-GUNICORN_MAX_REQUESTS_JITTER=50
+# Any gunicorn flag; overrides the defaults in compose/production/django/start.
+# Defaults there: --threads 4 --timeout 60 --max-requests 1000
+#   --max-requests-jitter 50 --graceful-timeout 30
+# Optional: add --preload to load the app before workers fork.
+GUNICORN_CMD_ARGS=--workers 1 --threads 4
 
 # Redis
 # ------------------------------------------------------------------------------
