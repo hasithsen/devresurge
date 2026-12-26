@@ -21,6 +21,7 @@ DJANGO_SECURE_HSTS_PRELOAD=False
 # Gunicorn (resource tuning)
 # ------------------------------------------------------------------------------
 WEB_CONCURRENCY=3
+GUNICORN_THREADS=4
 GUNICORN_TIMEOUT=60
 GUNICORN_MAX_REQUESTS=1000
 GUNICORN_MAX_REQUESTS_JITTER=50
